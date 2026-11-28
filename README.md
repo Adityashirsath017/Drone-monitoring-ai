@@ -189,6 +189,10 @@ are assigned per run) is boxed with a double red border and labelled
 
 [Watch docs/demo/cluster-mother-demo.mp4](docs/demo/cluster-mother-demo.mp4)
 
+Click the preview below to watch the full video (GitHub does not play mp4 files inline in a README, so the animated preview below is the video's first 8 seconds):
+
+[![Demo video preview — click to watch the full video](docs/demo/cluster-mother-demo-preview.gif)](docs/demo/cluster-mother-demo.mp4)
+
 ## Offline processing and evaluation
 
 ```bash
