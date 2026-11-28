@@ -182,7 +182,9 @@ matching latest cue (95c5567a) and recent cue history.
 
 Real-world run on unseen footage: a large quadcopter hovering close to the camera (Wikimedia Commons, "Quadcopter 20200202"), processed with the v4 weights. Best result of the 14-video unseen-data test (28 Nov 2026): drone detected in 123/123 frames (100%), 1 stable track ID, 0 bird and 0 clutter false alarms. 10.3 s, 123 frames, 1280x720.
 
-[Watch docs/demo/real-quadcopter-demo.mp4](docs/demo/real-quadcopter-demo.mp4)
+[![Demo video — real quadcopter run, click to watch](docs/demo/real-quadcopter-demo-poster.jpg)](docs/demo/real-quadcopter-demo.mp4)
+
+[Watch docs/demo/real-quadcopter-demo.mp4](docs/demo/real-quadcopter-demo.mp4) — click the poster above to open the video. (GitHub does not play mp4 files inside a README, so the poster above is a still frame from the video; on the file page use Download / View raw to watch it.)
 
 The synthetic tight-cluster run is also in `docs/demo/cluster-mother-demo.mp4` — the mother drone (track 18 in that run) is boxed with a double red border and labelled `MOTHER`, with threat ranks and the cue stream.
 
