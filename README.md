@@ -180,11 +180,11 @@ matching latest cue (95c5567a) and recent cue history.
 
 ## Demo video
 
-Real-world run on unseen footage: a large quadcopter hovering close to the camera (Wikimedia Commons, "Quadcopter 20200202"), processed with the v4 weights. Best result of the 14-video unseen-data test (28 Nov 2026): drone detected in 123/123 frames (100%), 1 stable track ID, 0 bird and 0 clutter false alarms. 10.3 s, 123 frames, 1280x720.
+Real fixed-wing UAV cluster in flight — Aditya's own footage, dusk segment, processed with the v4 weights. Multiple drones detected simultaneously while flying: 9,159 drone boxes across the full 94 s video, up to 8 simultaneous tracks. This 25 s clip is from the dusk segment (25–50 s), where detection is cleanest. 25 s, 640x360.
 
-![Demo video — real quadcopter run](https://github.com/user-attachments/assets/eea84d7a-02f9-4423-a8c4-fb831a648381)
+https://github.com/user-attachments/assets/2966dfba-e7ee-44a2-91c4-032db2f301fd
 
-[Watch docs/demo/real-quadcopter-demo.mp4](docs/demo/real-quadcopter-demo.mp4) — the video above plays right here in the README. The same file is also in the repo at `docs/demo/real-quadcopter-demo.mp4`.
+[Watch docs/demo/real-uav-cluster-demo.mp4](docs/demo/real-uav-cluster-demo.mp4) — the video above plays right here in the README. The same file is also in the repo at `docs/demo/real-uav-cluster-demo.mp4`.
 
 The synthetic tight-cluster run is also in `docs/demo/cluster-mother-demo.mp4` — the mother drone (track 18 in that run) is boxed with a double red border and labelled `MOTHER`, with threat ranks and the cue stream.
 
