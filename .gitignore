@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data / models / runs (large, local only)
+data/raw/
+data/processed/
+data/mongodb/
+models/*.pt
+models/*.onnx
+models/*.engine
+runs/
+!runs/.gitkeep
+
+# Config overrides (local machine settings)
+configs/config.local.yaml
+
+# Logs
+*.log
+cues/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

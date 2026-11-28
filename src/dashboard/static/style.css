@@ -1,0 +1,48 @@
+/* Drone Monitoring AI - operator dashboard styles (no framework). */
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #101418; color: #e8e8e8; margin: 0; }
+header { background: #1b2b1b; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+header b { color: #8f8; font-size: 18px; }
+header .tag { color: #f0c040; font-size: 13px; }
+main { display: flex; gap: 12px; padding: 12px; flex-wrap: wrap; }
+.panel { background: #1a1f24; border: 1px solid #333; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+.video-col { flex: 2; min-width: 420px; }
+.side-col { flex: 1; min-width: 320px; }
+img#feed, video#playback { width: 100%; border: 2px solid #333; background: #000; display: block; }
+h2 { margin: 0 0 10px 0; font-size: 16px; color: #9fd6a0; }
+h3 { margin: 0 0 8px 0; font-size: 14px; color: #c9c9c9; }
+label { display: block; margin: 6px 0 2px; font-size: 13px; color: #bbb; }
+select, input[type=text] { width: 100%; padding: 7px; background: #222; color: #eee; border: 1px solid #555; border-radius: 4px; }
+input[type=range] { width: 100%; }
+button { padding: 8px 14px; margin: 4px 4px 4px 0; border: 1px solid #555; border-radius: 4px; background: #2b3a2b; color: #e8e8e8; cursor: pointer; }
+button:hover { background: #3a4d3a; }
+button:disabled { opacity: 0.45; cursor: default; }
+button.danger { background: #4a2323; }
+button.danger:hover { background: #5d2c2c; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat { background: #222a2f; border-radius: 4px; padding: 8px 10px; min-width: 110px; }
+.stat b { display: block; font-size: 19px; color: #8fd6ff; }
+.stat span { font-size: 12px; color: #aaa; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+td, th { border: 1px solid #444; padding: 5px 7px; text-align: left; }
+th { background: #222; }
+pre { background: #111; padding: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+.error { color: #ff8080; }
+.ok { color: #8f8; }
+.mother-yes { color: #8f8; font-weight: bold; }
+.mother-no { color: #f0c040; }
+tr.mother-row { background: #3a2b12; }
+tr.mother-row td { border-color: #8a6d1f; }
+#mother-panel table { font-size: 12px; }
+#mother-panel td, #mother-panel th { padding: 4px 5px; }
+.threat-yes { color: #f0a0a0; font-weight: bold; }
+tr.threat-top { background: #3a1d1d; }
+tr.threat-top td { border-color: #8a3d1f; }
+#threat-panel table { font-size: 12px; }
+#threat-panel td, #threat-panel th { padding: 4px 5px; }
+#cue-panel table { font-size: 13px; }
+#cue-panel th { width: 130px; }
+small { color: #aaa; }
+.session-item { border: 1px solid #444; border-radius: 4px; padding: 8px; margin-bottom: 8px; font-size: 13px; }
+.session-item b { color: #8fd6ff; }
+.checkbox-row label { display: inline-block; margin-right: 12px; font-size: 13px; }

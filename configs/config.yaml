@@ -1,0 +1,60 @@
+# Drone Monitoring AI - runtime configuration
+# Copy to config.local.yaml and edit for your machine; the code reads
+# config.local.yaml first, then falls back to this file.
+# All paths are relative to the project root unless stated otherwise.
+
+model:
+  # Default weights: YOLOv11-small fine-tuned on the EO/IR drone dataset (v4, 3 epochs on data_v4).
+  # v2 weights kept on disk as models/yolo11s_swarm_v2_best.pt; swap back by changing this one line.
+  weights: "models/yolo11s_swarm_v4_best.pt"
+  name: "yolo11s_swarm_v4"
+  conf: 0.35
+  iou: 0.45
+  tracker: "bytetrack.yaml"   # Ultralytics built-in ByteTrack
+  imgsz: 640
+  classes: ["drone", "bird", "clutter"]
+
+video:
+  # Default source: recorded demo video. Also accepts a camera index
+  # ("camera:0") or an RTSP/HTTP URL.
+  source: "data/raw/demo_eo.mp4"
+  loop: true          # replay the file from the start when it ends (demo mode)
+
+# Additional requirements AD-01..AD-03 (Aditya, 26 Nov EO/IR requirement
+# + 28 Nov correction): threat prioritisation, software-only cueing and
+# mother-drone identification. Scoring only; the engagement decision
+# always stays with the human operator. No jamming/blocking/spoofing/
+# takeover/weapon code exists anywhere in this project.
+threat:
+  defended_point: [0.5, 0.85]   # normalised image coords
+  max_speed_px_s: 400.0
+  ttr_horizon_s: 30.0
+  weights: {heading: 0.45, speed: 0.30, ttr: 0.25}
+
+mother:
+  threshold: 0.55
+  refresh_frames: 30
+
+cueing:
+  out_dir: "runs/cues"
+  every_s: 1.0
+  max_cues: 3
+  # mqtt_broker: ""    # set to e.g. "192.168.1.10" to also publish cues
+
+dashboard:
+  host: "127.0.0.1"   # localhost only by default (NFR-09)
+  port: 5000
+
+mongo:
+  uri: "mongodb://127.0.0.1:27017"
+  db: "drone_monitoring"
+
+runtime:
+  # Store one frame-result document per frame in MongoDB. Set false to
+  # store only track/session summaries (less disk use on long sessions).
+  store_frame_results: true
+  # JPEG quality for the dashboard MJPEG stream.
+  jpeg_quality: 80
+  # Frames with no detections are still counted, but no frame document
+  # is written when this is true (keeps the database small).
+  skip_empty_frames: false

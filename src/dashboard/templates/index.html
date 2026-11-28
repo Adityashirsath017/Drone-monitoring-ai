@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drone Monitoring AI - Operator Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <b>DRONE MONITORING AI - OPERATOR DASHBOARD</b>
+  <span class="tag">All results are AI predictions. Verify before acting. Engagement: human decision only.</span>
+</header>
+<main>
+  <div class="video-col">
+    <div class="panel">
+      <h2>Live annotated video</h2>
+      <img id="feed" src="/video_feed" alt="annotated video feed">
+      <video id="playback" controls style="display:none"></video>
+      <button id="btn-live" style="display:none">Back to live feed</button>
+      <p><small>Red box = drone, yellow = bird, grey = clutter. Numbers are track IDs.
+      Boxes show the model's prediction and confidence, not a confirmed fact.</small></p>
+    </div>
+    <div class="panel">
+      <h2>Processing controls</h2>
+      <label for="source">Video source</label>
+      <select id="source"></select>
+      <label for="custom-source">Custom path (only when "Custom path" is selected)</label>
+      <input type="text" id="custom-source" placeholder="data/raw/demo_eo.mp4 or camera:0 or rtsp://...">
+      <label for="conf">Confidence threshold: <span id="conf-value">0.35</span></label>
+      <input type="range" id="conf" min="0.1" max="0.9" step="0.05" value="0.35">
+      <div class="row">
+        <button id="btn-start">Start</button>
+        <button id="btn-stop" class="danger">Stop</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <p id="error" class="error" style="display:none"></p>
+      <p><small>Session: <span id="session-id">-</span></small></p>
+    </div>
+    <div class="panel">
+      <h2>Class display filter</h2>
+      <div id="class-filter" class="checkbox-row"><small>Loading classes...</small></div>
+    </div>
+  </div>
+  <div class="side-col">
+    <div class="panel" id="mother-panel">
+      <h2>Mother drone (swarm leader)</h2>
+      <p id="mother-verdict">No tracks scored yet.</p>
+      <p><small>Threshold: <span id="mother-threshold">0.55</span> - a track must score at or above this to be flagged as mother.</small></p>
+      <table>
+        <thead><tr><th>Track</th><th>Frames</th><th>Eligible</th><th>Follow</th><th>Stability</th><th>Centrality</th><th>Area</th><th>Conf</th><th>Total</th></tr></thead>
+        <tbody id="mother-body"><tr><td colspan="9">No tracks scored yet</td></tr></tbody>
+      </table>
+      <p><small>Live behaviour scores (AD-03): follow = how much other drones lag this drone's velocity changes; stability, centrality, box area and detection confidence are the other weighted features. A track is eligible only if it is long enough (&ge;40% of the longest track and &ge;60 frames). No mother is invented: if no eligible track clears the threshold, the panel says so.</small></p>
+    </div>
+    <div class="panel" id="threat-panel">
+      <h2>Threat scoring</h2>
+      <p id="threat-verdict">No drone threats yet.</p>
+      <p><small>Weights: heading 0.45, speed 0.30, time-to-reach 0.25 (AD-01). The defended point is the centre-bottom of the image. Scores only; engagement is a human decision.</small></p>
+      <table>
+        <thead><tr><th>Track</th><th>Priority</th><th>Threat</th><th>Heading</th><th>Speed</th><th>TTR</th><th>Time to reach</th><th>Closing speed</th></tr></thead>
+        <tbody id="threat-body"><tr><td colspan="8">No drone threats yet</td></tr></tbody>
+      </table>
+      <p><small>Heading, Speed and TTR are the three component scores (0-1). Birds and clutter are scored by the same formula but are not threats and are never cued, so only drone tracks are listed here; the full ranked list including birds and clutter is in "Active tracks" below.</small></p>
+    </div>
+    <div class="panel">
+      <h2>Status</h2>
+      <table>
+        <tr><th>Processing</th><td id="status-processing">-</td></tr>
+        <tr><th>Source</th><td id="status-source">-</td></tr>
+        <tr><th>Model</th><td id="status-model">-</td></tr>
+        <tr><th>MongoDB</th><td id="mongo-status">-</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Runtime metrics (measured)</h2>
+      <div class="row">
+        <div class="stat"><b id="m-fps">-</b><span>FPS</span></div>
+        <div class="stat"><b id="m-lat">-</b><span>latency (mean)</span></div>
+        <div class="stat"><b id="m-p95">-</b><span>latency (p95)</span></div>
+        <div class="stat"><b id="m-frames">-</b><span>frames</span></div>
+        <div class="stat"><b id="m-det">-</b><span>detections</span></div>
+        <div class="stat"><b id="m-tracks">-</b><span>max tracks</span></div>
+      </div>
+      <p><small>Per-class counts: <span id="m-counts">-</span></small></p>
+    </div>
+    <div class="panel">
+      <h2>Active tracks (threat ranked)</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Class</th><th>Threat</th><th>Rank</th><th>TTR</th><th>Mother</th></tr></thead>
+        <tbody id="tracks-body"><tr><td colspan="6">No active tracks</td></tr></tbody>
+      </table>
+      <p><small>Threat = heading + speed + time-to-reach score (AD-01). MOTHER = predicted swarm leader (AD-03). Scores only; engagement is a human decision.</small></p>
+    </div>
+    <div class="panel" id="cue-panel">
+      <h2>Cueing (software only)</h2>
+      <div id="cue-latest">No cue yet.</div>
+      <h3>Recent cues</h3>
+      <div id="cue-history"><small>No cues yet.</small></div>
+      <p><small>Cue = "look here" message for an external system. Every cue carries engagement = HUMAN_DECISION_REQUIRED and takes no action itself (AD-02). No jamming, blocking, spoofing, takeover or weapon code.</small></p>
+    </div>
+    <div class="panel">
+      <h2>Health diagnostics</h2>
+      <pre id="health">Loading...</pre>
+    </div>
+    <div class="panel">
+      <h2>Past sessions (playback + export)</h2>
+      <div id="sessions"><small>Loading...</small></div>
+    </div>
+    <div class="panel">
+      <h2>Evaluation reports</h2>
+      <div id="evaluations"><small>Loading...</small></div>
+    </div>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
