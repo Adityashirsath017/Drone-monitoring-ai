@@ -180,18 +180,11 @@ matching latest cue (95c5567a) and recent cue history.
 
 ## Demo video
 
-Annotated run on the tight-cluster test video with v4 weights,
-recorded live from the dashboard (session 1d02402b0dc6415a,
-28 Nov 2026). The mother drone (track 18 in this run — track IDs
-are assigned per run) is boxed with a double red border and labelled
-`MOTHER`; the video also shows threat ranks and the cue stream.
-15.4 s, 307 frames, 1280x720.
+Real-world run on unseen footage: a large quadcopter hovering close to the camera (Wikimedia Commons, "Quadcopter 20200202"), processed with the v4 weights. Best result of the 14-video unseen-data test (28 Nov 2026): drone detected in 123/123 frames (100%), 1 stable track ID, 0 bird and 0 clutter false alarms. 10.3 s, 123 frames, 1280x720.
 
-[Watch docs/demo/cluster-mother-demo.mp4](docs/demo/cluster-mother-demo.mp4)
+[Watch docs/demo/real-quadcopter-demo.mp4](docs/demo/real-quadcopter-demo.mp4)
 
-Click the preview below to watch the full video (GitHub does not play mp4 files inline in a README, so the animated preview below is the video's first 8 seconds):
-
-[![Demo video preview — click to watch the full video](docs/demo/cluster-mother-demo-preview.gif)](docs/demo/cluster-mother-demo.mp4)
+The synthetic tight-cluster run is also in `docs/demo/cluster-mother-demo.mp4` — the mother drone (track 18 in that run) is boxed with a double red border and labelled `MOTHER`, with threat ranks and the cue stream.
 
 ## Offline processing and evaluation
 
